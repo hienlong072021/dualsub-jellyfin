@@ -1,0 +1,68 @@
+DualSub 1.9.20 · Jellyfin Server 12.4
+
+Brug
+Åbn en film eller et afsnit i Jellyfin Web, og tryk på Dual-sub ved afspilningsknapperne. Vælg Kun dansk, Kun engelsk, Dansk + vietnamesisk eller Engelsk + vietnamesisk under Sprog på skærmen. Kun dansk er forvalgt. Tilgængelige spor viser de enkeltsprog, Jellyfin har registreret ved videoen. Knappen på titelsiden viser, hvor langt jobbet er kommet.
+
+Når Jellyfin tilføjer en film eller et afsnit, tjekker DualSub dansk, vietnamesisk og engelsk. Ved manglende spor søger den blandt de sprog, Bazarr har i titlens profil. Oversigten viser Klar for registrerede spor, Fundet online for et match hos en udbyder og Intet match for et gennemført opslag uden match. Hvis Bazarr først skal importere titlen, bliver opslaget prøvet igen. Køen og seneste resultat gemmes gennem en Jellyfin-genstart. Vælg og start et spor for at hente de ønskede filer.
+
+På serieoversigten vælger du Vælg afsnit og derefter sprogene på skærmen. Spor i sæsonen viser, hvor mange afsnit der har hvert sprog. Markeringerne ud for afsnittene viser deres egne spor, og Andre sprog kan foldes ud. Sæt flueben ved enkelte afsnit, eller brug Vælg hele sæsonen. Under Oversættelse til køen kan du vælge én tjeneste til alle, for eksempel Computer for alle. Tjenesten bruges til manglende dansk eller vietnamesisk, når et kildespor er fundet. Med Vælg pr. afsnit kan du gemme et valg på hver række. Tryk på knappen nederst for at starte køen. DualSub kan finde undertekster til næste afsnit, mens en oversættelse kører. Én oversættelse kører ad gangen, også mens webpanelet er lukket.
+
+Rul i panelets midte for at komme fra indstillingerne helt ned til sidste afsnit. Startknappen er synlig nederst under hele listen.
+
+Åbn Timing til køen for at vælge samme timingreference for alle markerede afsnit. Listen viser dækningen i sæsonen eller det aktuelle afsnitsvalg. Markér afsnit med Tjek timing og tryk Tjek timing for valgte for at genbruge deres undertekster uden nye modelkald. Med Automatisk prøver DualSub de tilgængelige referencer pr. afsnit og korrigerer tidsforskydning eller afdrift, hvor det kan bekræftes mod talen. Afsnit, hvor timingen stadig er usikker, kan åbnes via Tjek timing for at se prøven før gemning.
+
+Når du vil gemme flere af de viste timingprøver, markér afsnittene og vælg Godkend og gem. Bekræft antallet i panelets bund. DualSub gemmer de valgte prøvers aktuelle tidskoder og springer prøver over, som er ændret i mellemtiden. Ved et usikkert lydmatch viser prøven kildens tidskoder. Et sikkert match med en anden reference kan stadig bruges til at justere prøven.
+
+Under Kun dansk kan du sætte flueben ved et gemt afsnit og vælge Oversæt igen. Med Vælg pr. afsnit kan du derefter vælge kildespor og tjeneste. Vælg hele sæsonen markerer afsnit, der mangler et færdigt spor. Det gamle danske spor kan afspilles under den nye oversættelse. Ved gemning arkiveres den foregående DualSub-fil med endelsen .previous.
+
+Vælg oversættelse åbner kilde og tjeneste under afsnittet. Gem valg markerer afsnittet til næste kø. Hvis et valgt afsnit mangler valg, vises det nederst ved startknappen. På filmen og under hvert afsnit vises det aktuelle trin og den tid, modellen har brugt. DualSub viser et estimat for resterende oversættelse og korrektur, når det har målt relevante modelkald. Estimatet justeres efter hver behandlet del. Lydsynkronisering vises som et separat trin. Den målte tid gemmes sammen med det færdige spor.
+
+Annullér stopper det valgte job eller fjerner det fra køen. Når et job med en oversættelse er afbrudt, kan du trykke Fortsæt, også efter en Jellyfin-genstart. DualSub foreslår den tidligere tjeneste og kilde. Med samme kildespor kan du fortsætte med en anden tjeneste fra første ufærdige del. Start forfra laver en ny oversættelse og korrektur uden at genbruge tidligere dele. Brug det også, hvis du vælger et nyt kildespor. Genbrug forudsætter, at Jellyfins cache stadig indeholder delene. Afbrudte job fra tidligere versioner kan genbruge deres gemte oversættelser, når samme kilde og model vælges igen.
+
+Markér flere job med Fortsæt i afsnitsoversigten og tryk Fortsæt valgte nederst. Hvert afsnit bruger sin gemte kilde og tjeneste. Et fælles tjenestevalg kan bruges til at skifte model for de markerede afsnit. Ændrede kilder kræver et nyt valg på det berørte afsnit.
+
+DualSub genbruger fulde tekstspor i videofilen eller ved siden af den. Har afsnittet vietnamesisk, kan DualSub kombinere det med det manglende danske eller engelske spor. Bazarr kan søge efter manglende spor til den valgte udgave. Ved oversættelse til dansk eller vietnamesisk foretrækkes et eksisterende engelsk tekstspor. Hvis det mangler, kan et eksisterende kinesisk eller andet genkendt tekstspor bruges som kilde. Kun dansk placerer teksten nederst. Kun engelsk bruger et eksisterende engelsk spor direkte i Jellyfins undertekstmenu. Størrelse, farve og baggrund for DualSubs ASS-spor kan indstilles i billedprøven.
+
+For spor, som DualSub gemmer, sammenholder den hvert sprog med taleaktiviteten på den valgte videofils primære lydspor. Den undersøger ni udsnit for tidsforskydning og gradvis afdrift og prøver andre tilgængelige spor på samme sprog, hvis første match er usikkert. Et sikkert match gemmes og registreres automatisk. Ved usikker timing åbner Tjek timing i serieoversigten eller Se prøve på videosiden den aktuelle timingprøve. Tjek klippene fra start, midte og slutning. Find andet spor starter en ny søgning.
+
+Knappen Tilpas åbner billedprøven efter automatisk gemning. Prøven viser replikker fra den valgte scene i den størrelse, farve og placering, du vælger. Standardstørrelsen er 60 på et 1920 × 1080 ASS-lærred. Ved to sprog ligger dansk eller engelsk øverst og vietnamesisk nederst. Brug skyderen til størrelsen, Byt plads til at bytte sprogene og Flyt i billedet til at trække sprogene hver for sig. Markørerne kan også flyttes med piletasterne. Shift giver større trin.
+Tryk Gem som standard for at bruge den aktuelle størrelse, placering, farve og baggrund på nye film og afsnit. Standarden følger din Jellyfin-konto. Gem undertekster opdaterer sporet på den åbne film eller det åbne afsnit.
+
+Under Justér timing kan du vælge et tilgængeligt tekstspor som Timingreference. Test alle spor sammenholder de aktuelle tidskoder med tale i flere scener og foreslår det bedst bekræftede spor. Brug timing matcher dine viste undertekster til referencen, når DualSub finder et sikkert match. Afspil et klip og vælg Gem undertekster, når timingen passer. Hvis dansk og vietnamesisk allerede følger hinanden, bruger DualSub automatisk den samme korrektion til begge.
+
+Når panelet viser Underteksterne er klar, opdaterer Færdig undertekstlisten på titelsiden i Jellyfin Web. Vælg ASS-sporet i Jellyfins undertekstmenu. Det danske spor hedder Dansk (DualSub). Hvis afspilningen allerede er startet på Shield, kan det være nødvendigt at åbne videoen igen. Jellyfin Android TV 0.20 kan vise ASS i den indbyggede afspiller med direkte ASS-afspilning aktiveret.
+
+Installation
+1. Kontrollér serverversion 12.4 og en kompatibel udgave af File Transformation. Den lokale prøve er kørt med File Transformation 3.0.3.0 for ABI 12.4.0.0. Pluginets dokumentation findes på https://github.com/IAmParadox27/jellyfin-plugin-file-transformation
+2. Find serverens faktiske pluginmappe. På Docker er den sædvanligvis plugins under den monterede Jellyfin-datamappe. Opret en særskilt undermappe med navnet DualSub, og pak installationsarkivets filer ud dér.
+3. Genstart Jellyfin i et ledigt afspilningsvindue. Åbn serverens dashboard, gå til Plugins og åbn DualSub. Indstillingssiden viser, om webknappen er registreret. Genindlæs webklienten.
+4. Giv de brugere, der skal bruge knappen, Jellyfins rettighed til undertekstadministration. Jellyfin-processen skal kunne læse videoerne og skrive sporet i den relevante mappe.
+
+Valgfrie forbindelser
+Bazarr bruger adressen og API-nøglen fra den eksisterende installation. Filmens filnavn og det eventuelle IMDb-ID identificerer filmudgaven. For afsnit prioriterer DualSub et entydigt match på seriemappen og filens sti under den, også når Jellyfin og Sonarr bruger forskellige TVDB-ID’er. Engelsk søgning kræver en Bazarr-sprogprofil med engelsk for titlen. DualSub vælger en eksisterende fil fra de konfigurerede undertekstudbydere og springer WhisperAI over ved download af engelsk.
+
+De tre oversættelsestjenester har hver sit modelnavn og egen forbindelse. Åbn DualSub under Dashboard → Plugins. Brug knapperne Computer, Ollama-server og OpenAI API til at redigere dem. Vælg en forvalgt tjeneste og tryk Gem indstillinger.
+
+I oversættelsesvalget viser den grønne prik Klar, når Jellyfin kan nå den valgte model. Status opdateres, mens valgene er synlige. Modelopslaget sendes uden titler eller replikker.
+
+Computer bruger Ollama eller LM Studio på din pc. Angiv en adresse, Jellyfin kan nå fra NAS’en, samt navnet på den indlæste model. Ollama bruger serverens rodadresse. LM Studio bruger den lokale API-base, normalt med /v1. Den valgte model skal kunne levere strukturerede svar.
+
+Ollama-server bruger en separat Ollama-installation på NAS’en eller en anden vært. Angiv dens rodadresse og modelnavn. Din egen modelserver skal køre, når den oversætter.
+
+Indtast din API-nøgle under OpenAI API i Jellyfins administratorpanel. Nøglen giver adgang til GPT-5.6 Luna og GPT-6.2 Sol, som kan vælges for en film, et afsnit eller hele køen. En brugerdefineret model kan tilføjes med et model-id, der understøtter strukturerede svar. Hvis du vælger en OpenAI-model, sendes titlen og replikkerne til OpenAI til oversættelse og korrektur.
+
+Overslaget ved modelvalget er pr. 100 replikker og pr. nyt sprog, inkl. korrektur. Under arbejdet vises det beregnede API-forbrug for titlen ud fra OpenAIs rapporterede tokens. Beløbet i kroner er omtrentligt. Standardtaksterne er fra 25. november 2026, og kursen er fra 24. november 2026. Forbrug med manglende pris- eller tokendata vises som delvist opgjort, hvis andre kald kunne opgøres. Målbar brug følger jobbet ved genoptagelse og vises ved det gemte spor.
+
+DualSub kontrollerer kildesporets timing på NAS'en og prøver andre tilgængelige spor på samme sprog. Hvis OpenAI er valgt og timingen fortsat er usikker, kan du vælge et andet kildesprog eller bruge det valgte spor alligevel. Appen viser, hvad lydprøverne kunne bekræfte. Administratorer ser det samlede OpenAI-forbrug og forbruget denne måned under OpenAI-forbrug på film og serier. Opgørelsen tæller fra første API-kald i version 1.9.9 og lagres i Jellyfins datamappe.
+
+Når DualSub har fundet et kildespor til et manglende sprog, kan du vælge kildesprog og en konfigureret tjeneste i panelet. DualSub foreslår engelsk, hvis det findes, derefter det registrerede originalsprog. Hvis en tjeneste ikke svarer, kan du skifte og prøve igen fra samme panel. Eksisterende sprogspor genbruges.
+
+Oversættelsen bruger omkringliggende replikker til tone og tiltale. DualSub sender kildeteksten og dens tegn direkte til modellen. Hvis en replik tydeligt havner på et andet sprog, beder DualSub modellen oversætte den igen til det ønskede sprog. Hvis modellen stadig giver et forkert spor, kan du fortsætte med samme tjeneste eller vælge en anden.
+
+DualSub bruger den valgte model til at læse korrektur mod kildesporet og bevarer replikkerne på deres oprindelige tidspunkter frem til lydsynkroniseringen. Hvis korrekturen giver et ufuldstændigt svar eller blander målsprogene, prøver DualSub igen i mindre grupper. Ved endnu et problem beholder den de oversatte replikker i gruppen og viser, hvor mange replikker der mangler korrektur. Kvaliteten afhænger af modellen. Resultatet viser, hvilket kildesprog der blev brugt.
+
+Filer
+De nye filer navngives <videofilnavn>.mul.Dansk og vietnamesisk.ass, <videofilnavn>.mul.Engelsk og vietnamesisk.ass eller <videofilnavn>.dan.Dansk (DualSub).ass. En eksisterende manuelt oprettet undertekst bevares. Hvis navnet er optaget, tilføjes (synkroniseret) til titlen. En tidligere DualSub-fil kan opdateres, så længe dens indhold svarer til pluginets egen kontrolsum.
+
+Kilde og test
+Kildeprojektet ligger i src/DualSub.csproj. Regressionstesten ligger i tests/SyncChecks.csproj. Begge bruger .NET 10. WebRtcVad.NET leverer den lokale taleaktivitetsdetektion. Licensen ligger i NOTICE-WebRtcVad.txt.

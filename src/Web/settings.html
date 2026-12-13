@@ -1,0 +1,109 @@
+<div id="dualSubSettings" data-role="page" class="page type-interior pluginConfigurationPage">
+  <div data-role="content"><div class="content-primary" style="max-width:46em">
+    <form class="dualSubSettingsForm">
+      <h1>DualSub</h1>
+      <p class="dualsub-hook"></p>
+      <h2>Oversættelsestjenester</h2>
+      <p>Gem forbindelserne her. Når dansk eller vietnamesisk mangler, vælger du tjenesten i DualSub på filmen eller afsnittet.</p>
+      <div class="ds-settings-picker" role="group" aria-label="Redigér forbindelse">
+        <button type="button" data-profile="pc" aria-pressed="true">Computer</button>
+        <button type="button" data-profile="server" aria-pressed="false">Ollama-server</button>
+        <button type="button" data-profile="openai" aria-pressed="false">OpenAI API</button>
+      </div>
+      <section class="ds-connection" data-profile-fields="pc" aria-label="Computer">
+        <p>Brug din pc til oversættelsen. Vælg den modelserver, der kører på computeren.</p>
+        <div class="selectContainer"><label for="ds-pc-protocol">Program på computeren</label><select id="ds-pc-protocol" is="emby-select"><option value="ollama">Ollama</option><option value="compatible">LM Studio / lokal OpenAI-kompatibel API</option></select></div>
+        <div class="inputContainer"><label for="ds-pc-address">Adresse til computeren</label><input id="ds-pc-address" is="emby-input" type="url" placeholder="http://model-host.example:11434"></div>
+        <div class="inputContainer"><label for="ds-pc-model">Modelnavn på computeren</label><input id="ds-pc-model" is="emby-input" type="text" spellcheck="false"></div>
+        <div class="inputContainer"><label for="ds-pc-key">Lokal API-nøgle (valgfri)</label><input id="ds-pc-key" is="emby-input" type="password" autocomplete="new-password"><label class="ds-remove"><input type="checkbox" id="ds-pc-clear"> Fjern gemt nøgle</label></div>
+      </section>
+      <section class="ds-connection" data-profile-fields="server" aria-label="Ollama-server" hidden>
+        <p>Brug Ollama på din NAS eller en anden server. Angiv en adresse, som Jellyfin kan nå.</p>
+        <div class="inputContainer"><label for="ds-server-address">Adresse til Ollama</label><input id="ds-server-address" is="emby-input" type="url" placeholder="http://ollama:11434"></div>
+        <div class="inputContainer"><label for="ds-server-model">Modelnavn på serveren</label><input id="ds-server-model" is="emby-input" type="text" spellcheck="false"></div>
+        <div class="inputContainer"><label for="ds-server-key">Serverens API-nøgle (valgfri)</label><input id="ds-server-key" is="emby-input" type="password" autocomplete="new-password"><label class="ds-remove"><input type="checkbox" id="ds-server-clear"> Fjern gemt nøgle</label></div>
+      </section>
+      <section class="ds-connection" data-profile-fields="openai" aria-label="OpenAI API" hidden>
+        <p>Hvis du vælger OpenAI, sendes titlen og replikkerne til tjenesten ved oversættelse og korrektur. Begge trin afregnes på din API-konto.</p>
+        <p>GPT-5.6 Luna og GPT-6.2 Sol bruger samme nøgle. Du vælger modellen i Dual-sub.</p>
+        <div class="inputContainer"><label for="ds-openai-model">Brugerdefineret OpenAI-model (valgfri)</label><input id="ds-openai-model" is="emby-input" type="text" spellcheck="false" placeholder="Model-id med strukturerede svar"></div>
+        <div class="inputContainer"><label for="ds-openai-key">OpenAI API-nøgle</label><input id="ds-openai-key" is="emby-input" type="password" autocomplete="new-password"><label class="ds-remove"><input type="checkbox" id="ds-openai-clear"> Fjern gemt nøgle</label></div>
+      </section>
+      <div class="selectContainer"><label for="ds-preferred">Forvalgt tjeneste</label><select id="ds-preferred" is="emby-select"><option value="pc">Computer</option><option value="server">Ollama-server</option><option value="openai-luna">GPT-5.6 Luna</option><option value="openai-sol">GPT-6.2 Sol</option><option value="openai">OpenAI API (brugerdefineret)</option></select></div>
+      <h2>Bazarr</h2>
+      <p>Søg efter eksisterende undertekster, når et sprog mangler i filmen eller afsnittet.</p>
+      <div class="inputContainer"><label for="ds-url">Adresse til Bazarr</label><input id="ds-url" is="emby-input" type="url" placeholder="http://bazarr:6767"></div>
+      <div class="inputContainer"><label for="ds-key">Bazarr API-nøgle</label><input id="ds-key" is="emby-input" type="password" autocomplete="new-password"></div>
+      <button is="emby-button" type="submit" class="raised button-submit"><span>Gem indstillinger</span></button>
+      <p class="dualsub-save" role="status"></p>
+    </form>
+  </div></div>
+  <script>
+  (() => {
+    const page = document.querySelector('#dualSubSettings');
+    const get = s => page.querySelector(s);
+    const profiles = {pc:'computer',server:'ollamaServer',openai:'openAI'};
+    let saved={};
+    const field = (id,name) => get('#ds-'+id+'-'+name);
+    const canonical = value => value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([k,v])=>[k[0].toLowerCase()+k.slice(1),canonical(v)])) : value;
+    function edit(id) {
+      page.querySelectorAll('[data-profile]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.profile===id));
+      page.querySelectorAll('[data-profile-fields]').forEach(s=>s.hidden=s.dataset.profileFields!==id);
+    }
+    function hint() {
+      field('pc','address').placeholder=field('pc','protocol').value==='ollama'?'http://model-host.example:11434':'http://model-host.example:1234/v1';
+    }
+    function display(data) {
+      saved=data;
+      get('#ds-url').value=data.url||'';
+      get('#ds-key').value='';
+      get('#ds-key').placeholder=data.hasKey?'Nøgle gemt':'Indsæt nøglen fra Bazarr';
+      get('#ds-preferred').value=data.preferredTranslator||'pc';
+      Object.entries(profiles).forEach(([id,key])=>{
+        const p=data[key]||{};
+        if(id!=='openai')field(id,'address').value=p.address||'';
+        field(id,'model').value=p.model||'';
+        field(id,'key').value='';field(id,'key').placeholder=p.hasKey?'Nøgle gemt':'';
+        field(id,'clear').checked=false;field(id,'clear').closest('label').hidden=!p.hasKey;
+      });
+      field('pc','protocol').value=data.computer?.protocol||'ollama';hint();
+      get('.dualsub-hook').textContent=data.webButton?'Knappen er tilsluttet Jellyfin Web.':'Installér File Transformation til din Jellyfin-version, og genstart serveren for at vise knappen.';
+    }
+    async function request(method,body) {
+      const response=await fetch(ApiClient.getUrl('DualSub/settings'),{method,headers:{Authorization:'MediaBrowser Token="'+ApiClient.accessToken()+'"','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+      const data=canonical(await response.json());
+      if(!response.ok)throw Error(data.error||'Indstillingerne kunne ikke indlæses eller gemmes.');
+      display(data);
+    }
+    const buttons=page.querySelectorAll('[data-profile]');
+    buttons.forEach(b=>b.addEventListener('click',()=>edit(b.dataset.profile)));
+    field('pc','protocol').addEventListener('change',hint);
+    let loading=false, loaded=false;
+    async function init(){
+      if(loading||loaded)return;loading=true;
+      try{await request('GET');loaded=true;}
+      catch(e){get('.dualsub-save').textContent=e.message;}
+      finally{loading=false;}
+    }
+    page.addEventListener('pageshow',init);page.addEventListener('viewshow',init);init();
+    get('form').addEventListener('submit',async event=>{
+      event.preventDefault();
+      if(!loaded)return;
+      const body={};
+      if(get('#ds-url').value!==saved.url)body.url=get('#ds-url').value;
+      if(get('#ds-key').value)body.key=get('#ds-key').value;
+      if(get('#ds-preferred').value!==saved.preferredTranslator)body.preferredTranslator=get('#ds-preferred').value;
+      Object.entries(profiles).forEach(([id,key])=>{
+        const changes={}, before=saved[key]||{};
+        if(id!=='openai' && field(id,'address').value!==before.address)changes.address=field(id,'address').value;
+        if(field(id,'model').value!==before.model)changes.model=field(id,'model').value;
+        if(id==='pc' && field(id,'protocol').value!==before.protocol)changes.protocol=field(id,'protocol').value;
+        if(field(id,'clear').checked || field(id,'key').value)changes.key=field(id,'clear').checked?'':field(id,'key').value;
+        if(Object.keys(changes).length)body[key]=changes;
+      });
+      try{await request('POST',body);get('.dualsub-save').textContent='Indstillinger gemt.';}
+      catch(e){get('.dualsub-save').textContent=e.message;}
+    });
+  })();
+  </script>
+</div>

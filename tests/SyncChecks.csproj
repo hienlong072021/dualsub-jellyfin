@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../src/Subtitles.cs" Link="Subtitles.cs"/>
+    <Compile Include="../src/Synchronizer.cs" Link="Synchronizer.cs"/>
+    <Compile Include="../src/TranslationProfiles.cs" Link="TranslationProfiles.cs"/>
+    <Compile Include="../src/OpenAiPricing.cs" Link="OpenAiPricing.cs"/>
+    <Compile Include="../src/ApiUsageHistory.cs" Link="ApiUsageHistory.cs"/>
+    <Compile Include="../src/TranslationStatus.cs" Link="TranslationStatus.cs"/>
+    <Compile Include="../src/TranslationResume.cs" Link="TranslationResume.cs"/>
+    <Compile Include="../src/TranslationLanguage.cs" Link="TranslationLanguage.cs"/>
+    <Compile Include="../src/Translator.cs" Link="Translator.cs"/>
+  </ItemGroup>
+</Project>

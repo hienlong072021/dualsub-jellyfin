@@ -1,0 +1,12 @@
+{
+  "guid": "8f96fc82-797d-4188-abc2-48ab7decbf59",
+  "name": "DualSub",
+  "version": "1.9.20.0",
+  "targetAbi": "12.4.0.0",
+  "category": "Subtitles",
+  "description": "Find undertekster og synkronisér dansk, vietnamesisk og engelsk til film og afsnit i Jellyfin Web.",
+  "overview": "Dansk, vietnamesisk og engelsk i fire sporvalg",
+  "status": "Active",
+  "autoUpdate": false,
+  "assemblies": []
+}

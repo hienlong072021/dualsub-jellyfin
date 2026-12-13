@@ -1,0 +1,125 @@
+<div class="ds-shell" role="region" aria-label="Afsnit og indstillinger" tabindex="0">
+  <header class="ds-head">
+    <div class="ds-brand"><i class="ds-cc" aria-hidden="true"></i><span>Dual-sub</span></div>
+    <button class="ds-icon ds-close" type="button" aria-label="Luk" title="Luk">×</button>
+  </header>
+  <div class="ds-body ds-series-body">
+    <p class="ds-movie ds-series-name"></p>
+    <h2 class="ds-title" id="ds-series-title">Vælg afsnit</h2>
+    <fieldset class="ds-output">
+      <legend>Sprog på skærmen</legend>
+      <div>
+        <label><input type="radio" name="ds-series-output" value="danish" checked><span>Kun dansk</span></label>
+        <label><input type="radio" name="ds-series-output" value="english"><span>Kun engelsk</span></label>
+        <label><input type="radio" name="ds-series-output" value="dual"><span>Dansk + vietnamesisk</span></label>
+        <label><input type="radio" name="ds-series-output" value="englishVietnamese"><span>Engelsk + vietnamesisk</span></label>
+      </div>
+    </fieldset>
+    <div class="ds-season-tools" hidden>
+      <select class="ds-season" aria-label="Sæson"></select>
+      <button class="ds-utility ds-season-all" type="button">Vælg hele sæsonen</button>
+    </div>
+    <section class="ds-language-overview" aria-label="Spor i sæsonen" hidden>
+      <h3>Spor i sæsonen <span class="ds-lookup-indicator" hidden>Søger hos Bazarr …</span></h3>
+      <ul class="ds-language-list"></ul>
+      <details class="ds-other-languages" hidden><summary>Andre sprog</summary><p></p></details>
+    </section>
+    <details class="ds-series-translation">
+      <summary><span>Oversættelse til køen</span><span class="ds-series-provider-label">Vælg pr. afsnit</span></summary>
+      <select class="ds-series-provider" aria-label="Fælles oversættelsestjeneste">
+        <option value="">Vælg pr. afsnit</option>
+        <option value="pc" disabled>Computer for alle</option>
+        <option value="server" disabled>Ollama-server for alle</option>
+        <option value="openai-luna" disabled>GPT-5.6 Luna for alle</option>
+        <option value="openai-sol" disabled>GPT-6.2 Sol for alle</option>
+        <option value="openai" disabled hidden>OpenAI API for alle</option>
+      </select>
+      <ul class="ds-series-service-status" aria-label="Status for oversættelsestjenester" hidden>
+        <li>Computer <span class="ds-provider-status" data-service="pc"></span></li>
+        <li>Ollama-server <span class="ds-provider-status" data-service="server"></span></li>
+        <li><span>GPT-5.6 Luna <small data-price="openai-luna"></small></span><span class="ds-provider-status" data-service="openai-luna"></span></li>
+        <li><span>GPT-6.2 Sol <small data-price="openai-sol"></small></span><span class="ds-provider-status" data-service="openai-sol"></span></li>
+        <li hidden>OpenAI API <span class="ds-provider-status" data-service="openai"></span></li>
+      </ul>
+      <p class="ds-series-provider-note"></p>
+    </details>
+    <details class="ds-series-timing" hidden>
+      <summary><span>Timing til køen</span><span class="ds-series-reference-label">Automatisk</span></summary>
+      <select class="ds-series-reference" aria-label="Fælles timingreference"></select>
+      <p class="ds-series-reference-note" role="status" hidden></p>
+    </details>
+    <details class="ds-usage" hidden>
+      <summary><span>OpenAI-forbrug</span><strong class="ds-usage-total">Henter …</strong></summary>
+      <p class="ds-usage-month"></p>
+      <small class="ds-usage-note"></small>
+    </details>
+    <div class="ds-queue-summary" hidden>
+      <i class="ds-queue-motion" aria-hidden="true"><b></b><b></b><b></b></i>
+      <div>
+        <p class="ds-queue-count" role="status"></p>
+        <small class="ds-queue-detail"></small>
+      </div>
+      <progress class="ds-queue-progress" aria-label="Afsnit med færdige undertekster"></progress>
+    </div>
+    <p class="ds-message ds-series-note" role="status">Henter afsnit …</p>
+    <div class="ds-series-error" hidden>
+      <p class="ds-error" role="alert"></p>
+      <button class="ds-utility ds-reload" type="button">Opdatér listen</button>
+    </div>
+    <ul class="ds-episode-list" aria-label="Afsnit i sæsonen"></ul>
+  </div>
+  <footer class="ds-foot ds-series-foot">
+    <div class="ds-series-selection">
+      <span class="ds-selection" role="status" tabindex="-1">Ingen afsnit valgt</span>
+      <button class="ds-text ds-batch-timing" type="button" hidden>Godkend timing</button>
+      <button class="ds-text ds-save-reviewed" type="button" hidden>Godkend og gem</button>
+    </div>
+    <button class="ds-primary ds-enqueue" type="button" disabled>Lav dansk spor</button>
+    <div class="ds-series-confirm" role="group" aria-labelledby="ds-series-confirm-title" hidden>
+      <p id="ds-series-confirm-title"></p>
+      <p class="ds-message">DualSub kunne ikke bekræfte timingen automatisk. Underteksterne gemmes med de nuværende tidskoder.</p>
+      <div>
+        <button class="ds-text ds-confirm-back" type="button">Tilbage</button>
+        <button class="ds-primary ds-confirm-save" type="button">Godkend og gem</button>
+      </div>
+    </div>
+  </footer>
+</div>
+<template class="ds-episode-template">
+  <li class="ds-episode">
+    <label class="ds-episode-option">
+      <input class="ds-episode-check" type="checkbox">
+      <span class="ds-episode-copy"><small></small><strong></strong><span class="ds-episode-languages"></span></span>
+    </label>
+    <span class="ds-episode-state"></span>
+    <button class="ds-episode-action ds-text" type="button" aria-expanded="false" hidden>Vælg oversættelse</button>
+    <button class="ds-episode-link ds-text" type="button" hidden></button>
+    <div class="ds-episode-work" hidden>
+      <div class="ds-episode-work-copy">
+        <span class="ds-episode-message"></span>
+        <span class="ds-job-model" hidden></span>
+        <span class="ds-translation-eta" title="Estimeret tid for oversættelse og korrektur" hidden></span>
+        <span class="ds-episode-time" hidden>Tid brugt <b></b></span>
+        <span class="ds-job-price" hidden></span>
+      </div>
+      <div class="ds-episode-meter" hidden><progress class="ds-episode-progress"></progress></div>
+    </div>
+    <form class="ds-episode-translation" hidden>
+      <div class="ds-episode-fields" hidden>
+        <label>Kildesprog <select class="ds-episode-source"></select></label>
+        <label>Oversættelsestjeneste <select class="ds-episode-provider"></select></label>
+      </div>
+      <div class="ds-source-suggestion" hidden>
+        <div><strong></strong><small></small></div>
+        <button type="button" class="ds-utility">Vælg spor</button>
+      </div>
+      <span class="ds-provider-status ds-episode-provider-status" hidden></span>
+      <p class="ds-episode-note" role="status" hidden></p>
+      <p class="ds-episode-error" role="alert" hidden></p>
+      <div class="ds-episode-actions">
+        <label class="ds-episode-restart-choice" hidden><input class="ds-episode-restart" type="checkbox"> Start forfra</label>
+        <button class="ds-utility ds-episode-submit" type="submit" hidden>Gem valg</button>
+      </div>
+    </form>
+  </li>
+</template>

@@ -1,0 +1,114 @@
+<div class="ds-shell">
+  <header class="ds-head">
+    <div class="ds-brand"><i class="ds-cc" aria-hidden="true"></i><span>Dual-sub</span></div>
+    <button class="ds-icon ds-close" type="button" aria-label="Luk" title="Luk">×</button>
+  </header>
+  <div class="ds-body">
+    <p class="ds-movie"></p>
+    <h2 class="ds-title" id="ds-title">Undertekster</h2>
+    <fieldset class="ds-output">
+      <legend>Sprog på skærmen</legend>
+      <div>
+        <label><input type="radio" name="ds-output" value="danish" checked><span>Kun dansk</span></label>
+        <label><input type="radio" name="ds-output" value="english"><span>Kun engelsk</span></label>
+        <label><input type="radio" name="ds-output" value="dual"><span>Dansk + vietnamesisk</span></label>
+        <label><input type="radio" name="ds-output" value="englishVietnamese"><span>Engelsk + vietnamesisk</span></label>
+      </div>
+    </fieldset>
+    <section class="ds-language-overview" aria-label="Tilgængelige spor" hidden>
+      <h3>Tilgængelige spor</h3>
+      <ul class="ds-language-list"></ul>
+      <details class="ds-other-languages" hidden><summary>Andre sprog</summary><p></p></details>
+    </section>
+    <section class="ds-wait" aria-label="Arbejder" hidden>
+      <div class="ds-art"></div>
+      <div class="ds-motion" aria-hidden="true">
+        <div class="ds-rail"><b data-primary-code>DA</b><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="ds-rail" data-dual-only><b>VI</b><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="ds-needle"></div>
+      </div>
+    </section>
+    <label class="ds-source-picker" hidden>
+      <span>Kildesprog</span>
+      <select aria-label="Kildesprog"></select>
+    </label>
+    <div class="ds-source-suggestion" hidden>
+      <div><strong></strong><small></small></div>
+      <button type="button" class="ds-utility">Vælg spor</button>
+    </div>
+    <fieldset class="ds-providers" hidden>
+      <legend>Oversættelsestjeneste</legend>
+      <label><i class="ds-device ds-computer" aria-hidden="true"></i><span><strong>Computer</strong><small>Brug modellen på din pc</small></span><em class="ds-provider-status"></em><input type="radio" name="ds-provider" value="pc"></label>
+      <label><i class="ds-device ds-server" aria-hidden="true"></i><span><strong>Ollama-server</strong><small>Brug din NAS eller en anden server</small></span><em class="ds-provider-status"></em><input type="radio" name="ds-provider" value="server"></label>
+      <label><i class="ds-device ds-cloud" aria-hidden="true"></i><span><strong>GPT-5.6 Luna</strong><small data-price="openai-luna"></small></span><em class="ds-provider-status"></em><input type="radio" name="ds-provider" value="openai-luna"></label>
+      <label><i class="ds-device ds-cloud" aria-hidden="true"></i><span><strong>GPT-6.2 Sol</strong><small data-price="openai-sol"></small></span><em class="ds-provider-status"></em><input type="radio" name="ds-provider" value="openai-sol"></label>
+      <label hidden><i class="ds-device ds-cloud" aria-hidden="true"></i><span><strong>OpenAI API</strong><small>Brugerdefineret model</small></span><em class="ds-provider-status"></em><input type="radio" name="ds-provider" value="openai"></label>
+      <p class="ds-provider-note" aria-live="polite"></p>
+    </fieldset>
+    <div class="ds-editor" hidden>
+      <div class="ds-frame">
+        <img class="ds-still" alt="Billede fra videoen med underteksterne i den valgte størrelse og stil">
+        <video class="ds-video" controls playsinline hidden></video>
+        <div class="ds-handles" hidden>
+          <button type="button" class="ds-grip" data-lang="d" aria-label="Flyt dansk. Brug pilene eller træk." title="Flyt dansk">✥ DA</button>
+          <button type="button" class="ds-grip ds-vi" data-lang="v" aria-label="Flyt vietnamesisk. Brug pilene eller træk." title="Flyt vietnamesisk">✥ VI</button>
+        </div>
+        <span class="ds-frame-status" role="status" hidden>Henter billede …</span>
+      </div>
+      <div class="ds-previewbar">
+        <div class="ds-scenes" aria-label="Vælg scene"><button type="button" data-slot="0">Start</button><button type="button" data-slot="1">Midte</button><button type="button" data-slot="2">Slut</button></div>
+        <button class="ds-text ds-play" type="button">▷ Afspil 30 sek.</button>
+      </div>
+      <div class="ds-size"><label for="ds-size">Tekststørrelse</label><output for="ds-size">60</output></div>
+      <input id="ds-size" class="ds-range" type="range" min="28" max="96" step="1" value="60">
+      <div class="ds-layout"><button class="ds-utility ds-swap" type="button" data-dual-only>⇅ &nbsp;Byt plads</button><button class="ds-utility ds-move" type="button" data-dual-only aria-pressed="false">✥ &nbsp;Flyt i billedet</button><button class="ds-reset ds-text" type="button">Nulstil</button></div>
+      <p class="ds-draghelp" hidden>Træk <span data-primary-code>DA</span> eller VI i billedet. Du kan også bruge piletasterne.</p>
+      <div class="ds-look" role="group" aria-label="Baggrund og kant"><span>Baggrund og kant</span>
+        <div><button type="button" data-look="outline"><i aria-hidden="true"><b>Aa</b></i>Kontur</button><button type="button" data-look="shadow"><i aria-hidden="true"><b>Aa</b></i>Skygge</button><button type="button" data-look="glass" title="Halvgennemsigtig sort boks"><i aria-hidden="true"><b>Aa</b></i>Let boks</button><button type="button" data-look="black"><i aria-hidden="true"><b>Aa</b></i>Sort boks</button></div>
+      </div>
+      <details class="ds-adjust ds-colors"><summary>Tekstfarver</summary><div>
+        <label><span data-primary-name>Dansk</span> <select data-color="danish"><option value="white">Hvid</option><option value="yellow">Lysegul</option><option value="ice">Isblå</option></select></label>
+        <label data-dual-only>Vietnamesisk <select data-color="vietnamese"><option value="white">Hvid</option><option value="yellow">Lysegul</option><option value="ice">Isblå</option></select></label>
+      </div></details>
+      <div class="ds-default">
+        <button class="ds-utility ds-save-default" type="button">Gem som standard</button>
+        <span class="ds-default-status" role="status"></span>
+      </div>
+      <details class="ds-adjust ds-timing"><summary>Justér timing</summary>
+        <div class="ds-reference-timing" hidden>
+          <label>Timingreference <select class="ds-timing-source"></select></label>
+          <div class="ds-reference-actions">
+            <button type="button" class="ds-utility ds-test-timing">Test alle spor</button>
+            <button type="button" class="ds-utility ds-match-timing">Brug timing</button>
+          </div>
+          <p class="ds-match-status" role="status"></p>
+        </div>
+        <div><label><span data-primary-name>Dansk</span> <input data-delay="d" type="number" step="0.1" min="-30" max="30" value="0"> sek.</label>
+        <label data-dual-only>Vietnamesisk <input data-delay="v" type="number" step="0.1" min="-30" max="30" value="0"> sek.</label></div>
+        <p>Positive tal viser teksten senere.</p>
+      </details>
+    </div>
+    <div class="ds-tracks" hidden><div><b data-primary-code>DA</b><span data-primary-name>Dansk</span><small class="ds-da-state">Venter</small></div><div data-dual-only><b>VI</b><span>Vietnamesisk</span><small class="ds-vi-state">Venter</small></div></div>
+    <p class="ds-message" role="status" aria-live="polite"></p>
+    <div class="ds-job-time" hidden>
+      <span class="ds-job-model" hidden></span>
+      <span class="ds-translation-eta" title="Estimeret tid for oversættelse og korrektur" hidden></span>
+      <span class="ds-elapsed" hidden>Tid brugt <b></b></span>
+      <span class="ds-job-price" hidden></span>
+    </div>
+    <details class="ds-usage" hidden>
+      <summary><span>OpenAI-forbrug</span><strong class="ds-usage-total">Henter …</strong></summary>
+      <p class="ds-usage-month"></p>
+      <small class="ds-usage-note"></small>
+    </details>
+    <p class="ds-error" role="alert" hidden></p>
+  </div>
+  <footer class="ds-foot">
+    <button type="button" class="ds-text ds-dismiss">Luk</button>
+    <button type="button" class="ds-text ds-cancel-job" hidden>Annullér</button>
+    <button type="button" class="ds-text ds-restart-job" hidden>Start forfra</button>
+    <button type="button" class="ds-text ds-find-other" hidden>Find andet spor</button>
+    <button type="button" class="ds-text ds-edit" hidden>Tilpas</button>
+    <button type="button" class="ds-primary" hidden>Gem undertekster</button>
+  </footer>
+</div>
